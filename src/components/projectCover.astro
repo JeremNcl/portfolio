@@ -1,0 +1,57 @@
+---
+// Project visual: muted looping video, image, or a placeholder when none is set yet.
+import { url } from "@/utils/url";
+
+interface Props {
+  cover?: string;
+  title: string;
+  class?: string;
+}
+
+const { cover, title, class: className = "" } = Astro.props;
+const isVideo = cover ? /\.(webm|mp4)$/i.test(cover) : false;
+// A video cover is shown with a still image of the same name (cover.mp4 -> cover.webp)
+// while it loads, and for visitors who prefer reduced motion.
+const poster = isVideo && cover ? url(cover.replace(/\.(webm|mp4)$/i, ".webp")) : undefined;
+---
+
+{
+  !cover ? (
+    <div
+      class={`flex items-center justify-center bg-gradient-to-br from-[#1c1630] via-[#141414] to-[#101010] text-[var(--white-icon)] text-center px-6 ${className}`}
+    >
+      <span class="text-xl md:text-2xl font-medium">{title}</span>
+    </div>
+  ) : isVideo ? (
+    <video
+      class={`object-cover ${className}`}
+      src={url(cover)}
+      poster={poster}
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="metadata"
+      aria-label={title}
+      data-cover-video
+    />
+  ) : (
+    <img
+      class={`object-cover ${className}`}
+      src={url(cover)}
+      alt={title}
+      loading="lazy"
+      decoding="async"
+    />
+  )
+}
+
+<script>
+  // Respect the visitor's "reduce motion" setting: stop looping covers on their poster.
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    document.querySelectorAll<HTMLVideoElement>("video[data-cover-video]").forEach((video) => {
+      video.removeAttribute("autoplay");
+      video.pause();
+    });
+  }
+</script>

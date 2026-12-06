@@ -1,0 +1,228 @@
+---
+import { getCollection, render } from "astro:content";
+import Layout from "@/layouts/Layout.astro";
+import Nav from "@/components/nav.astro";
+import Footer from "@/components/footer.astro";
+import ProjectCover from "@/components/projectCover.astro";
+import { url } from "@/utils/url";
+import { profile } from "@/data/profile";
+
+export async function getStaticPaths() {
+  const projects = await getCollection("projets", ({ data }) => !data.draft);
+  return projects.map((project) => ({
+    params: { slug: project.id },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+const { title, summary, date, context, team, duration, tags, cover, github, demo, ongoing } =
+  project.data;
+const { Content } = await render(project);
+
+const meta = [
+  { label: "Contexte", value: context },
+  { label: "Équipe", value: team },
+  { label: "Durée", value: duration },
+  {
+    label: ongoing ? "Depuis" : "Date",
+    value: date.toLocaleDateString("fr-FR", { month: "long", year: "numeric" }),
+  },
+  { label: "Statut", value: ongoing ? "En cours" : undefined },
+].filter((item) => item.value);
+
+const linkClass =
+  "inline-flex items-center gap-2 text-[var(--white)] border border-[var(--white-icon-tr)] bg-[#1414149c] hover:bg-[var(--white-icon-tr)] rounded-full px-5 py-2 transition-colors";
+---
+
+<Layout title={`${title} · ${profile.name}`} description={summary}>
+  <Nav />
+  <main class="max-w-3xl mx-auto pt-12 md:pt-36 pb-16 text-[var(--white)]">
+    <a
+      href={url("#projets")}
+      class="inline-flex items-center gap-2 text-sm text-[var(--white-icon)] hover:text-[var(--white)] transition-colors mb-8"
+    >
+      <span aria-hidden="true">←</span> Tous les projets
+    </a>
+
+    <header class="space-y-4 mb-8">
+      <h1 class="text-4xl md:text-5xl font-medium leading-tight text-pretty">
+        {title}
+      </h1>
+      <p class="text-lg md:text-xl text-[var(--white-icon)]">{summary}</p>
+
+      <dl class="flex flex-wrap gap-x-8 gap-y-3 pt-2">
+        {
+          meta.map((item) => (
+            <div>
+              <dt class="text-xs uppercase tracking-wider text-[var(--sec)]">
+                {item.label}
+              </dt>
+              <dd class="text-[var(--white)] first-letter:uppercase">{item.value}</dd>
+            </div>
+          ))
+        }
+      </dl>
+
+      <ul class="flex flex-wrap gap-2 pt-2">
+        {
+          tags.map((tag) => (
+            <li class="text-xs text-[var(--white)] border border-[var(--white-icon-tr)] bg-[#1414149c] rounded-full px-3 py-1">
+              {tag}
+            </li>
+          ))
+        }
+      </ul>
+
+      {
+        (github || demo) && (
+          <div class="flex flex-wrap gap-3 pt-2">
+            {github && (
+              <a href={github} target="_blank" rel="noopener noreferrer" class={linkClass}>
+                Code source sur GitHub <span aria-hidden="true">↗</span>
+              </a>
+            )}
+            {demo && (
+              <a href={demo} target="_blank" rel="noopener noreferrer" class={linkClass}>
+                Démo <span aria-hidden="true">↗</span>
+              </a>
+            )}
+          </div>
+        )
+      }
+    </header>
+
+    <div class="rounded-2xl overflow-hidden border border-[var(--white-icon-tr)] mb-12">
+      <ProjectCover cover={cover} title={title} class="w-full aspect-video" />
+    </div>
+
+    <article class="case-study">
+      <Content />
+    </article>
+
+    <div class="mt-16 pt-8 border-t border-[#ffffff10]">
+      <a
+        href={url("#projets")}
+        class="inline-flex items-center gap-2 text-[var(--white-icon)] hover:text-[var(--white)] transition-colors"
+      >
+        <span aria-hidden="true">←</span> Retour aux projets
+      </a>
+    </div>
+  </main>
+  <Footer />
+</Layout>
+
+<style is:global>
+  /* Typography for the Markdown body of a case study */
+  .case-study {
+    color: var(--white-icon);
+    line-height: 1.75;
+  }
+  .case-study > * + * {
+    margin-top: 1.25rem;
+  }
+  .case-study h2 {
+    color: var(--white);
+    font-size: 1.75rem;
+    font-weight: 500;
+    margin-top: 3rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #ffffff10;
+  }
+  .case-study h3 {
+    color: var(--white);
+    font-size: 1.25rem;
+    font-weight: 500;
+    margin-top: 2rem;
+  }
+  .case-study strong {
+    color: var(--white);
+    font-weight: 600;
+  }
+  .case-study a {
+    color: var(--sec);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .case-study ul,
+  .case-study ol {
+    padding-left: 1.5rem;
+  }
+  .case-study ul {
+    list-style: disc;
+  }
+  .case-study ol {
+    list-style: decimal;
+  }
+  .case-study li + li,
+  .case-study li > ol,
+  .case-study li > ul {
+    margin-top: 0.5rem;
+  }
+  .case-study li::marker {
+    color: var(--sec);
+  }
+  .case-study code {
+    font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+    font-size: 0.9em;
+    background: var(--white-icon-tr);
+    padding: 0.1em 0.35em;
+    border-radius: 0.3rem;
+  }
+  .case-study pre {
+    padding: 1rem;
+    border-radius: 0.75rem;
+    overflow-x: auto;
+    border: 1px solid var(--white-icon-tr);
+  }
+  .case-study pre code {
+    background: none;
+    padding: 0;
+  }
+  .case-study img,
+  .case-study video {
+    width: 100%;
+    border-radius: 1rem;
+    border: 1px solid var(--white-icon-tr);
+  }
+  /* Two images in the same paragraph = side-by-side comparison */
+  .case-study p:has(> img + img) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  /* Italic line right after images = caption */
+  .case-study p:has(> img) + p > em:only-child {
+    display: block;
+    text-align: center;
+    font-size: 0.875rem;
+    margin-top: -0.5rem;
+  }
+  .case-study img {
+    height: auto;
+  }
+  .case-study table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+  }
+  .case-study th,
+  .case-study td {
+    padding: 0.6rem 1rem;
+    border-bottom: 1px solid var(--white-icon-tr);
+    text-align: left;
+    white-space: nowrap;
+  }
+  .case-study th {
+    color: var(--white);
+    font-weight: 500;
+    border-bottom-color: #ffffff30;
+  }
+  .case-study blockquote {
+    border-left: 3px solid var(--sec);
+    padding-left: 1rem;
+    color: var(--white);
+  }
+</style>

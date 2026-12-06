@@ -2,11 +2,13 @@
 import { defineConfig } from "astro/config";
 import tailwind from "@astrojs/tailwind";
 
-import react from "@astrojs/react";
-
 // https://astro.build/config
 export default defineConfig({
-  integrations: [tailwind(), react()],
+  // Published on GitHub Pages from the "portfolio" repository:
+  // https://jeremncl.github.io/portfolio/
+  site: "https://jeremncl.github.io",
+  base: "/portfolio",
+  integrations: [tailwind()],
   vite: {
     resolve: {
       alias: {

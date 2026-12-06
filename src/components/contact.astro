@@ -1,92 +1,136 @@
+---
+import { profile, availability, socialIcons } from "@/data/profile";
+
+const cardClass =
+  "bg-[#1414149c] border border-[var(--white-icon-tr)] rounded-2xl p-6";
+const buttonClass =
+  "inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 transition-colors border";
+---
+
 <section id="contact" class="w-full py-12 border-t border-[#ffffff10]">
   <div class="max-w-5xl mx-auto">
-    <h2 class="text-lg text-[var(--sec)] mb-2 shiny-sec">Let's talk</h2>
+    <h2 class="text-lg text-[var(--sec)] mb-2 shiny-sec">Échangeons</h2>
     <h3 class="text-4xl md:text-5xl font-medium text-[var(--white)] mb-6">
       Contact
     </h3>
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-      <div class="text-[var(--white-icon)]">
-        <p class="mb-4">
-          Have a question or a project in mind? Feel free to reach out.
-        </p>
-        <div class="flex items-center gap-2">
-          <span>Location:</span>
-          <span class="text-[var(--white)]">Your country</span>
+    <p class="text-[var(--white-icon)] mb-8 max-w-2xl">
+      Une offre de stage, une question sur un projet ou simplement l'envie
+      d'échanger ? Écrivez-moi, je réponds rapidement.
+    </p>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <!-- Availability -->
+      <div class={cardClass}>
+        <div class="flex items-center gap-2 mb-4">
+          <span class="relative flex size-2.5" aria-hidden="true">
+            <span class="absolute inline-flex size-full rounded-full bg-[#A9FF5B] opacity-60 animate-ping motion-reduce:animate-none"></span>
+            <span class="relative inline-flex size-2.5 rounded-full bg-[#A9FF5B]"></span>
+          </span>
+          <span class="text-sm text-[#A9FF5B]">{availability.status}</span>
         </div>
+        <h4 class="text-2xl font-medium text-[var(--white)] mb-4">
+          {availability.title}
+        </h4>
+        <dl class="space-y-3">
+          {
+            availability.details.map((item) => (
+              <div class="grid grid-cols-[6rem_1fr] gap-3">
+                <dt class="text-sm uppercase tracking-wider text-[var(--sec)] pt-0.5">
+                  {item.label}
+                </dt>
+                <dd class="text-[var(--white)]">{item.value}</dd>
+              </div>
+            ))
+          }
+        </dl>
       </div>
 
-      <div>
-        <form
-          id="contact-form"
-          action="https://formspree.io/f/YOUR_FORM_ID_HERE"
-          method="POST"
-          class="flex flex-col gap-4"
-        >
-          <input
-            type="text"
-            name="from_name"
-            placeholder="Name"
-            required
-            class="px-4 py-2 bg-[#1414149c] text-[var(--white)] border border-[var(--white-icon-tr)] rounded-lg focus:outline-none focus:ring-2 focus:ring-[var(--sec)]"
-          />
-          <input
-            type="email"
-            name="reply_to"
-            placeholder="Email"
-            required
-            class="px-4 py-2 bg-[#1414149c] text-[var(--white)] border border-[var(--white-icon-tr)] rounded-lg focus:outline-none focus:ring-2 focus:ring-[var(--sec)]"
-          />
-          <textarea
-            name="message"
-            placeholder="Message"
-            rows="6"
-            required
-            class="px-4 py-2 bg-[#1414149c] text-[var(--white)] border border-[var(--white-icon-tr)] rounded-lg focus:outline-none focus:ring-2 focus:ring-[var(--sec)] resize-none"
-          ></textarea>
-          <button
-            type="submit"
-            class="px-4 py-2 bg-[var(--white-icon-tr)] text-[var(--white)] rounded-lg opacity-60 transition-opacity border border-[var(--white-icon-tr)] hover:opacity-100 hover:bg-[var(--white-icon-tr)]"
+      <!-- Email and links -->
+      <div class={`${cardClass} flex flex-col`}>
+        <p class="text-sm uppercase tracking-wider text-[var(--sec)] mb-2">Email</p>
+        <p class="text-lg md:text-xl text-[var(--white)] break-all mb-5 select-all">
+          {profile.email}
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <a
+            href={`mailto:${profile.email}`}
+            class={`${buttonClass} bg-[var(--white)] text-[var(--background)] border-transparent hover:bg-white`}
           >
-            Submit
+            M'écrire
+          </a>
+          <button
+            type="button"
+            id="copy-email"
+            data-email={profile.email}
+            class={`${buttonClass} text-[var(--white)] border-[var(--white-icon-tr)] hover:bg-[var(--white-icon-tr)]`}
+          >
+            <span data-label>Copier l'adresse</span>
           </button>
-        </form>
-        <div
-          id="form-message"
-          class="hidden justify-center items-center mt-4 text-[var(--white)] text-lg"
-        >
-          ✅ Thank you for your message!
+        </div>
+        <span id="copy-email-status" class="sr-only" aria-live="polite"></span>
+
+        <div class="mt-auto pt-6 space-y-3 text-[var(--white-icon)]">
+          <a
+            href={profile.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex items-center gap-3 hover:text-[var(--white)] transition-colors"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              class="size-5 shrink-0"
+              aria-hidden="true"
+              set:html={socialIcons.github}
+            />
+            <span>{profile.github.replace("https://", "")}</span>
+          </a>
+          <p class="flex items-center gap-3">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="size-5 shrink-0"
+              aria-hidden="true"
+            >
+              <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+            <span>{profile.location}</span>
+          </p>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<script type="module" is:inline>
-  const form = document.getElementById("contact-form");
-  const formMessage = document.getElementById("form-message");
+<script>
+  // "Copier l'adresse": copies the email and confirms for two seconds.
+  const button = document.getElementById("copy-email");
+  const status = document.getElementById("copy-email-status");
+  const label = button?.querySelector<HTMLElement>("[data-label]");
 
-  form.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const formData = new FormData(form);
-
+  button?.addEventListener("click", async () => {
+    const email = button.dataset.email ?? "";
+    let copied = false;
     try {
-      const response = await fetch(form.action, {
-        method: "POST",
-        body: formData,
-        headers: { Accept: "application/json" },
-      });
-      if (response.ok) {
-        form.reset();
-        form.style.display = "none";
-        formMessage.classList.remove("hidden");
-      } else {
-        const data = await response.json();
-        console.error("Error response:", data);
-        alert("There was a problem sending your message.");
-      }
-    } catch (error) {
-      console.error("Error:", error);
-      alert("There was a problem sending your message.");
+      await navigator.clipboard.writeText(email);
+      copied = true;
+    } catch {
+      // Clipboard refused (permission or non-HTTPS page): the address stays selectable.
     }
+    if (!label) return;
+    const message = copied ? "Adresse copiée ✓" : "Sélectionnez l'adresse";
+    label.textContent = message;
+    if (status) status.textContent = message;
+    setTimeout(() => {
+      label.textContent = "Copier l'adresse";
+      if (status) status.textContent = "";
+    }, 2000);
   });
 </script>

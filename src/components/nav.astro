@@ -1,24 +1,29 @@
 ---
+import { url } from "@/utils/url";
+
+// FR / EN switch: hidden until the English version exists.
+const showLangSwitch = false;
+
 interface NavItem {
   label: string;
-  href: string;
+  section: string;
   icon: string;
 }
 
 const navItems: NavItem[] = [
   {
-    label: "Home",
-    href: "#home",
+    label: "Accueil",
+    section: "accueil",
     icon: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M21 20C21 20.5523 20.5523 21 20 21H4C3.44772 21 3 20.5523 3 20V9.48907C3 9.18048 3.14247 8.88917 3.38606 8.69972L11.3861 2.47749C11.7472 2.19663 12.2528 2.19663 12.6139 2.47749L20.6139 8.69972C20.8575 8.88917 21 9.18048 21 9.48907V20ZM19 19V9.97815L12 4.53371L5 9.97815V19H19Z"></path></svg>`,
   },
   {
-    label: "Projects",
-    href: "#projects",
+    label: "Projets",
+    section: "projets",
     icon: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M4 5V19H20V7H11.5858L9.58579 5H4ZM12.4142 5H21C21.5523 5 22 5.44772 22 6V20C22 20.5523 21.5523 21 21 21H3C2.44772 21 2 20.5523 2 20V4C2 3.44772 2.44772 3 3 3H10.4142L12.4142 5Z"></path></svg>`,
   },
   {
     label: "Contact",
-    href: "#contact",
+    section: "contact",
     icon: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M21.7267 2.95694L16.2734 22.0432C16.1225 22.5716 15.7979 22.5956 15.5563 22.1126L11 13L1.9229 9.36919C1.41322 9.16532 1.41953 8.86022 1.95695 8.68108L21.0432 2.31901C21.5716 2.14285 21.8747 2.43866 21.7267 2.95694ZM19.0353 5.09647L6.81221 9.17085L12.4488 11.4255L15.4895 17.5068L19.0353 5.09647Z"></path></svg>`,
   },
 ];
@@ -37,7 +42,8 @@ const navItems: NavItem[] = [
           navItems.map((item) => (
             <li class="flex-1 md:flex-none">
               <a
-                href={item.href}
+                href={url(`#${item.section}`)}
+                data-section={item.section}
                 class="flex flex-col items-center gap-1 text-[var(--white-icon)] transition-colors text-xs md:text-base relative group"
               >
                 <div class="absolute -left-6 top-1/2 -translate-y-1/2 w-2 h-2 rounded-full transition-all duration-300 scale-0 opacity-0 bg-[#A9FF5B] nav-indicator hidden md:block" />
@@ -50,6 +56,21 @@ const navItems: NavItem[] = [
             </li>
           ))
         }
+        {showLangSwitch && (
+        <li class="flex-1 md:flex-none flex justify-center">
+          {/* Language switch: not wired yet, the English version comes later. */}
+          <button
+            type="button"
+            id="lang-toggle"
+            aria-label="Switch to English"
+            class="flex items-center gap-1 text-xs md:text-sm text-[var(--white-icon)] border border-[var(--white-icon-tr)] rounded-full px-3 py-1 md:py-0.5 hover:text-[var(--white)] transition-colors"
+          >
+            <span class="text-[var(--white)] font-semibold">FR</span>
+            <span aria-hidden="true">/</span>
+            <span>EN</span>
+          </button>
+        </li>
+        )}
       </ul>
     </div>
   </nav>
@@ -137,43 +158,52 @@ const navItems: NavItem[] = [
     { passive: true }
   );
 
-  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-    anchor.addEventListener("click", function (e) {
-      e.preventDefault();
-      const target = e.currentTarget as HTMLAnchorElement;
-      const targetId = target.getAttribute("href")?.substring(1) || "";
-      const targetElement = document.getElementById(targetId);
+  // Smooth scroll when the target section is on the current page;
+  // otherwise (e.g. from a project page) the link navigates to the home page.
+  document.querySelectorAll<HTMLAnchorElement>("a[data-section]").forEach((anchor) => {
+    anchor.addEventListener("click", (e) => {
+      const targetElement = document.getElementById(anchor.dataset.section || "");
       if (targetElement) {
-        targetElement.scrollIntoView({
-          behavior: "smooth",
-        });
+        e.preventDefault();
+        targetElement.scrollIntoView({ behavior: "smooth" });
       }
     });
   });
 
-  document.addEventListener("DOMContentLoaded", () => {
-    const sections = document.querySelectorAll("section[id]");
-    const navLinks = document.querySelectorAll("nav a[href^='#']");
-    const observerOptions = { threshold: 0.6 };
+  // Active nav item = the section crossing the middle of the screen.
+  // (A visibility ratio does not work: a section taller than the screen,
+  // like the projects grid, never reaches it.)
+  // Run now if the page is already parsed (module scripts can run after DOMContentLoaded).
+  const onReady = (fn: () => void) =>
+    document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", fn) : fn();
 
-    const observerCallback = (entries: IntersectionObserverEntry[]) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          navLinks.forEach((link) => link.classList.remove("active"));
-          const id = entry.target.getAttribute("id");
-          const activeLink = document.querySelector(`nav a[href="#${id}"]`);
-          if (activeLink) {
-            activeLink.classList.add("active");
-          }
-        }
-      });
+  onReady(() => {
+    const sections = [...document.querySelectorAll<HTMLElement>("section[id]")];
+    const navLinks = document.querySelectorAll("nav a[data-section]");
+    if (!sections.length) return;
+
+    const updateActive = () => {
+      const middle = window.innerHeight / 2;
+      const atBottom =
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+
+      // Last section whose top has passed the middle of the screen;
+      // at the very bottom of the page, the last section wins.
+      let current = sections[0];
+      for (const section of sections) {
+        if (section.getBoundingClientRect().top <= middle) current = section;
+      }
+      if (atBottom) current = sections[sections.length - 1];
+
+      navLinks.forEach((link) =>
+        link.classList.toggle("active", (link as HTMLElement).dataset.section === current.id)
+      );
     };
 
-    const observer = new IntersectionObserver(
-      observerCallback,
-      observerOptions
-    );
-    sections.forEach((section) => observer.observe(section));
+    // Cheap (three sections): no need to wait for an animation frame.
+    window.addEventListener("scroll", updateActive, { passive: true });
+    window.addEventListener("resize", updateActive);
+    updateActive();
   });
 </script>
 
