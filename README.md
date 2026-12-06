@@ -1,107 +1,97 @@
-# Dark minimal
-> Highly customizable and performant portfolio template built with Astro, React, and Tailwind CSS.
+# Portfolio de Jérémy Nicolas
 
-<img width="1920" height="1080" alt="astro-portfolio" src="https://github.com/user-attachments/assets/0df80067-5fe2-4c24-90c4-4eb28e1a7508" />
+Portfolio d'étudiant en Master 2 Informatique Graphique (IMAGINE, Université de Montpellier) : rendu temps réel, simulation physique, programmation GPU, traitement géométrique et traitement d'images.
 
-![Deploy Status](https://img.shields.io/badge/Deploy-Vercel-black?style=flat&logo=vercel)
+**Site en ligne : [jeremncl.github.io/portfolio](https://jeremncl.github.io/portfolio/)**
 
----
+<p align="center">
+  <img src="public/og.image.png" width="720" alt="Aperçu du portfolio">
+</p>
 
-[Demo](https://darkminimal.vercel.app) | [Astro Themes](https://astro.build/themes/details/darkminimal/) | [ReactBits Showcase](https://www.reactbits.dev/showcase) 
+## Projets présentés
 
-## **Features**
-- **Blazing fast performance** powered by Astro
-- **Beautifully styled** with Tailwind CSS
-- **Spotify integration** for showcasing your favorite album
-- **Working contact form** powered by Formspree
-- **Interactive UI** including the `<LetterGlitch />` component from [ReactBits.dev](https://www.reactbits.dev/)
+| Projet | Description | Code |
+|---|---|---|
+| [Raytracer CPU](https://jeremncl.github.io/portfolio/projets/raytracer/) | Lancer de rayons en C++ : Phong, ombres douces, miroir, verre, maillages | [HAI719I_raytracer](https://github.com/JeremNcl/HAI719I_raytracer) |
+| [Voxel Engine](https://jeremncl.github.io/portfolio/projets/voxel-engine/) | Moteur voxel en C++ et OpenGL : ECS, greedy meshing, rendu PBR | [HAI819I_voxelEngine](https://github.com/JeremNcl/HAI819I_voxelEngine) |
+| [Érosion hydraulique et thermique](https://jeremncl.github.io/portfolio/projets/erosion-hydraulique/) | Simulation d'érosion en temps réel avec des compute shaders (TER) | [TER_ErosionSimulation](https://github.com/JeremNcl/TER_ErosionSimulation) |
+| [Network Nightmare](https://jeremncl.github.io/portfolio/projets/network-nightmare/) | Jeu sérieux sous Godot sur les réseaux informatiques | [network_nightmare](https://github.com/Chinkies/network_nightmare) |
+| [AquaGraphics](https://jeremncl.github.io/portfolio/projets/aquarium/) *(en cours)* | Rendu temps réel d'un aquarium : réfraction, caustiques, surface d'eau simulée | — |
 
-## **Stack**  
-### **Frontend**  
-![Astro](https://img.shields.io/badge/Astro-FF5D01?logo=astro&logoColor=white)
-![Tailwind](https://img.shields.io/badge/Tailwind_CSS-38B2AC?logo=tailwind-css&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+## Technologies
 
-### **Tools**  
-![Figma](https://img.shields.io/badge/Figma-F24E1E?logo=figma&logoColor=white)
-![Prettier](https://img.shields.io/badge/Prettier-F7B93E?logo=prettier&logoColor=black)
-![Canva](https://img.shields.io/badge/Canva-c900c3?logo=canva&logoColor=white)
+- [Astro](https://astro.build/) : site statique, une page par projet générée depuis des fichiers Markdown
+- [Tailwind CSS](https://tailwindcss.com/) : mise en forme
+- GitHub Actions et GitHub Pages : publication automatique
 
-## **Configuration Guides**
+## Lancer le site en local
 
-### **Show your favorite Spotify album (or your own)** ![Spotify](https://img.shields.io/badge/Spotify-06cc1a?logo=spotify&logoColor=white)
-1. Choose your Spotify album
-2. Access the share options
-3. Select 'copy embed code'
-```html
-<iframe src="https://open.spotify.com/embed/album/YOUR_ALBUM_ID_HERE" style="border-radius:12px border:0;" class="w-full h-40" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
-```
-4. Insert the embed code on `src/Components/footer.astro`
+Node.js 20 ou plus récent est nécessaire.
 
-### **Set up contact form (Formspree)** ![Formspree](https://img.shields.io/badge/Formspree-E21A28?logo=formspree&logoColor=white)
-1. Create an account on [Formspree](https://formspree.io/)
-2. Create a new project/form and copy your form endpoint URL (it looks like `https://formspree.io/f/your_id`)
-3. Open the `src/Components/contact.astro` file
-4. Replace the `action` attribute in the `<form>` tag with your endpoint URL:
-```html
-<form action="https://formspree.io/f/YOUR_FORM_ID_HERE" method="POST">
-```
-
-## **Customization Checklist**
-Before deploying your own instance, make sure to update these placeholder values with your real information:
-- **`src/layouts/Layout.astro`**: Update `title`, `description`, `canonical` URL, `og` tags, and the JSON-LD schema with your own details.
-- **`src/components/home.astro`**: Change the greeting "Your Name" and update the GitHub, LinkedIn, and email URLs.
-- **`src/components/projects.astro`**: Replace the generic projects (Project One, etc.) with your own, including titles, descriptions and links.
-- **`src/components/footer.astro`**: Update the social links, change the Spotify iframe to your playlist, and update the copyright name.
-
-## **Customization**
-To make this portfolio your own, you can edit the following files:
-- **Global Settings:** Update metadata and title in `src/layouts/Layout.astro`.
-- **Content:** Modify the text, links, and details inside the components in `src/Components/` (e.g., `home.astro`, `projects.astro`, `contact.astro`).
-- **Styling:** The design uses Tailwind CSS. You can adjust the theme configuration in `tailwind.config.mjs` and custom styles if needed.
-
-## **Project structure**
-```text
-public/
-└── svg/
-src/
-├── Components/
-|    ├── contact.astro
-|    ├── footer.astro
-|    ├── home.astro
-|    ├── logoWall.astro
-|    ├── nav.astro
-|    └── projects.astro
-├── layouts/
-|    └── Layout.astro
-├── React/
-|    ├── LetterGlitch.tsx
-|    ├── LikeButton.tsx
-|    └── SkillsList.tsx
-└── pages/
-     └── index.astro
-```
-
-## **Local configuration** 
-
-### Prerequisites
-- **Node.js** (v18 or higher recommended)
-- **npm** or **pnpm**
-
-1. Clone the repo:  
 ```bash
-git clone https://github.com/Gothsec/dark-minimal
-```
-2. Install dependencies:
-```bash  
 npm install
-```
-3. Start the development server:
-```bash  
 npm run dev
 ```
 
-## **Deployment**
-This project is built with Astro and can be easily deployed to Vercel, Netlify, or GitHub Pages. For the easiest setup, push your repository to GitHub and import it directly into [Vercel](https://vercel.com/) or [Netlify](https://www.netlify.com/).
- 
-> This project is licensed under the [MIT License](https://opensource.org/licenses/mit). 
+Le site est alors disponible sur [localhost:4321/portfolio/](http://localhost:4321/portfolio/) et se recharge à chaque modification.
+
+| Commande | Action |
+|---|---|
+| `npm run dev` | Serveur de développement |
+| `npm run build` | Vérification des types, puis génération du site dans `dist/` |
+| `npm run preview` | Aperçu du site généré, tel qu'il sera publié |
+
+## Organisation
+
+```text
+src/
+├── data/profile.ts         Informations personnelles : nom, email, liens, recherche de stage
+├── content/projets/        Une page par projet (Markdown) et ses images
+├── content.config.ts       Champs autorisés dans l'en-tête des pages projets
+├── components/             Sections de la page d'accueil (accueil, projets, contact…)
+├── pages/                  Page d'accueil et modèle des pages projets
+└── layouts/Layout.astro    Structure HTML commune, métadonnées de partage
+public/
+├── projets/<projet>/       Couvertures des projets (image ou vidéo en boucle)
+└── svg/                    Logos du bandeau de technologies
+```
+
+### Ajouter un projet
+
+Créer `src/content/projets/<nom>.md`. Le nom du fichier donne l'adresse de la page (`/projets/<nom>`).
+
+```markdown
+---
+title: "Nom du projet"
+summary: "Une phrase, affichée sur la carte de la page d'accueil."
+date: 2026-12-01
+context: "Master IMAGINE"
+team: "Solo"
+duration: "1 mois"                       # optionnel
+tags: ["C++", "OpenGL", "GLSL"]          # 5 au maximum
+cover: "projets/<nom>/cover.mp4"         # image, ou vidéo .mp4/.webm (+ cover.webp de même nom)
+github: "https://github.com/…"           # optionnel
+demo: "https://…"                        # optionnel
+featured: true                           # affiché sur la page d'accueil
+ongoing: false                           # true = « En cours »
+order: 6                                 # ordre d'affichage
+---
+
+## Contexte et objectif
+## Défis techniques et architecture
+## Mes contributions
+## Résultats
+## Pistes d'amélioration
+```
+
+Dans le texte, deux images placées dans le même paragraphe s'affichent côte à côte, et une ligne en italique juste en dessous sert de légende.
+
+## Publication
+
+Chaque push sur `main` déclenche [le workflow de publication](.github/workflows/deploy.yml) : le site est vérifié, généré, puis publié sur GitHub Pages (réglages du dépôt → Pages → Source : GitHub Actions).
+
+Le site étant servi depuis le sous-dossier `/portfolio`, les liens internes passent par la fonction `url()` de `src/utils/url.ts`, qui ajoute ce préfixe.
+
+## Crédits
+
+Basé sur le template [Dark minimal](https://github.com/Gothsec/Portfolio) d'Oscar Hernandez, sous licence MIT (voir [LICENSE](LICENSE)). Logos des technologies : [Simple Icons](https://simpleicons.org/) ; icônes : [Lucide](https://lucide.dev/).
